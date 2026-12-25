@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e12" />
+  <meta name="description" content="CIRCUIT - an endless electrical circuit puzzle. Rotate tiles, route power, beat the clock." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0e12'/%3E%3Cpath d='M4 16h8l4-8 4 16 4-8h4' fill='none' stroke='%2339ff88' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>CIRCUIT</title>
+  <meta name="claude:search" content="CIRCUIT is an endless electrical circuit puzzle game. You rotate tiles on an industrial control panel to route power from a source to every terminal before a countdown ends. Dark steel panel with cyan links and green live current; includes broken ports, locked tiles and multiple terminals. Similar to pipe-dream and power-routing minigames." />
+  <script type="module" crossorigin src="./assets/index-k2Y5JQEC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/style-CX4xwFdv.css">
+</head>
+<body>
+<div class="atmos" aria-hidden="true"><i class="lamp"></i><i class="fog"></i><i class="alarm-light"></i></div>
+<div id="app">
+  <section id="menu" class="screen">
+    <div class="terminal">
+      <h1 class="logo">CIRCUIT</h1>
+      <button id="play" class="switch main" type="button"><span>Restore power</span></button>
+      <dl class="readouts">
+        <div><dt>Best score</dt><dd id="stat-best" class="lcd" data-ghost="888888">0</dd></div>
+        <div><dt>Longest run</dt><dd id="stat-level" class="lcd" data-ghost="888">0</dd></div>
+      </dl>
+      <div class="row">
+        <button id="open-how" class="switch" type="button"><span>Instructions</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="screen" hidden>
+    <header class="hud" aria-label="Score">
+      <div class="ro"><span class="label">Score</span><output id="hud-score" class="lcd" data-ghost="888888">0</output></div>
+      <div class="ro"><span class="label">Best score</span><output id="hud-best" class="lcd dim" data-ghost="888888">0</output></div>
+    </header>
+    <main class="stage">
+      <div class="rig">
+        <div class="clock" id="timer-cell">
+          <i class="beacon"></i>
+          <output id="hud-time" class="lcd big" role="timer" aria-live="off" data-ghost="8:88">1:30</output>
+          <i class="beacon"></i>
+        </div>
+        <div class="frame">
+          <div class="frame-head"><span class="led"></span><span>AUX POWER BUS</span><span class="sep"></span><span id="frame-id">UNIT 00</span></div>
+          <div id="board" class="board" role="grid" aria-label="Circuit board"></div>
+          <div class="frame-foot"><i><b id="hud-bar"></b></i></div>
+        </div>
+        <p id="toast" class="toast" aria-live="polite"></p>
+      </div>
+    </main>
+    <p class="sr">Difficulty <span id="hud-diff">Easy</span>. Terminals <span id="hud-term">0 / 1 powered</span>.</p>
+    <p id="live" class="sr" aria-live="polite"></p>
+  </section>
+</div>
+
+<section id="shutdown" class="shutdown" hidden aria-live="assertive">
+  <i class="sd-dot"></i>
+  <p class="sd-title">All systems shut down</p>
+  <p class="sd-score">Final score <output id="sd-score">000000</output></p>
+  <p class="sd-hint">Tap or press any key to continue</p>
+</section>
+
+<dialog id="dlg-how" class="modal wide">
+  <h2>Instructions</h2>
+  <ul class="how">
+    <li><b>Goal:</b> route power from the <b>generator</b> (amber) to every <b>terminal</b> before the countdown ends. Puzzles never stop coming &mdash; survive and score.</li>
+    <li><b>Rotate:</b> click, tap or press Enter on a module to turn it 90&deg; clockwise. Right-click or Shift+Enter turns it back.</li>
+    <li><b>Current</b> only crosses where two neighbouring modules both have an open coupling facing each other. Aligned couplings show a cyan lamp; live conductors run green.</li>
+    <li><b>Damaged couplings</b> (frayed, sparking) cannot conduct. They turn with their module.</li>
+    <li><b>Bolted modules</b> (padlock) cannot be turned. Route around them.</li>
+    <li><b>Several terminals?</b> Every one must be lit to restore the sector.</li>
+    <li><b>Score:</b> 500 + 5 per second left + up to 300 for few rotations. A hint costs 75.</li>
+    <li><b>Keyboard:</b> arrows move, Enter/Space rotates, H asks for a hint.</li>
+  </ul>
+  <div class="stack"><button class="switch main close" type="button"><span>Close</span></button></div>
+</dialog>
+
+<noscript><p style="padding:2rem;color:#ddd">CIRCUIT needs JavaScript.</p></noscript>
+</body>
+</html>
