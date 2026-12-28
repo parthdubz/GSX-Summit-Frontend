@@ -8,6 +8,11 @@ const base: IntroEnv = { enabled: true, hash: "", seen: false, reducedMotion: fa
 const env = (patch: Partial<IntroEnv>): IntroEnv => ({ ...base, ...patch });
 
 describe("decideIntro", () => {
+  it("?full plays the intro again for an already-seen visitor, but not over reduced motion", () => {
+    expect(decideIntro(env({ force: true, seen: true }))).toBe("full");
+    expect(decideIntro(env({ force: true, seen: true, reducedMotion: true }))).toBe("fade");
+    expect(decideIntro(env({ force: true, enabled: false }))).toBe("skip");
+  });
   it("plays the full intro for a first visit", () => {
     expect(decideIntro(base)).toBe("full");
   });

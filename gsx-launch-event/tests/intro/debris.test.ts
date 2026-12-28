@@ -261,3 +261,17 @@ describe("debris shards", () => {
     expect(fieldEnvelope(3.4)).toBe(1);
   });
 });
+
+describe("max mode (?intro=on&full)", () => {
+  it("keeps the whole count on a small window, so a normal browser matches F11", () => {
+    expect(debrisCount("full", 700, 700)).toBe(Math.round(42 * 0.6));
+    quality.reset("full", true);
+    try {
+      expect(debrisCount("full", 700, 700)).toBe(42);
+      expect(debrisCount("full", 390, 844)).toBe(42);
+    } finally {
+      quality.reset("full");
+    }
+    expect(debrisCount("full", 700, 700)).toBe(Math.round(42 * 0.6));
+  });
+});

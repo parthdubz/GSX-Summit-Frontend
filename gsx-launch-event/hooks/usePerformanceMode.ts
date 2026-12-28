@@ -53,7 +53,7 @@ export function usePerformanceMode(): PerfTier {
     setAuto(tier);
     // The debug scrubber holds still or jumps about by hand, so its frame times say nothing about the machine: keep the starting tier.
     const params = new URLSearchParams(window.location.search);
-    if (params.get("intro") === "debug") return;
+    if (params.get("intro") === "debug" || params.has("full")) return;
 
     void (async () => {
       await wait(SAMPLE_DELAY_MS);

@@ -39,7 +39,7 @@ export function useIntro() {
     let stopPaint = () => {};
     let startedAt = 0;
     const stopAnnounce = announce();
-    quality.reset(introStartTier(window.location.search, readQualityHints()));
+    quality.reset(introStartTier(window.location.search, readQualityHints()), new URLSearchParams(window.location.search).has("full"));
     // The head script already covers a first load; this covers client navigation.
     if (decided !== "fade") setIntroAttr("boot");
 

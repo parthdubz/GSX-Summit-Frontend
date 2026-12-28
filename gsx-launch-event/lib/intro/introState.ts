@@ -8,13 +8,15 @@ export interface IntroEnv {
   seen: boolean;
   reducedMotion: boolean;
   saveData: boolean;
+  // ?intro=on&full: play the intro again even after it was seen this session. Reduced motion and save-data still win.
+  force?: boolean;
 }
 
 // Order matters: an explicit switch-off or a deep link beats everything, then the once-per-session rule.
 export function decideIntro(env: IntroEnv): IntroMode {
   if (!env.enabled) return "skip";
   if (env.hash.length > 1) return "skip";
-  if (env.seen) return "skip";
+  if (env.seen && !env.force) return "skip";
   if (env.reducedMotion || env.saveData) return "fade";
   return "full";
 }
@@ -48,6 +50,7 @@ export function readIntroEnv(): IntroEnv {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   return {
     enabled: flag === "on" || flag === "debug",
+    force: new URLSearchParams(window.location.search).has("full"),
     hash: window.location.hash,
     seen: hasSeenIntro(),
     reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,

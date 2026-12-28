@@ -23,7 +23,7 @@ export const CORE_R = 12;
 const TAU = Math.PI * 2;
 
 // Share of the count kept for a window of this size: thinned a little on small screens (never below 60%, never above 1). Max mode (?intro=on&full) keeps all of it, so a normal browser window shows the same cloud as F11.
-export const areaFactor = (width: number, height: number) => Math.min(1, Math.max(FX.debrisAreaMin, (width * height) / FX.debrisRefArea));
+export const areaFactor = (width: number, height: number) => (quality.max() ? 1 : Math.min(1, Math.max(FX.debrisAreaMin, (width * height) / FX.debrisRefArea)));
 
 // Shards per tier, thinned a little on small screens (see areaFactor).
 export function debrisCount(tier: Tier, width: number, height: number) {

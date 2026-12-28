@@ -66,12 +66,14 @@ export function createIntroRuntime(options: RuntimeOptions) {
     started = true;
 
     const watchdog = createWatchdog();
+    const pinned = new URLSearchParams(window.location.search).has("full");
     let waited = 0;
     let seeded = false;
     let gated = mode === "fade";
     const tick = (_time: number, deltaMs: number) => {
       // The debug scrubber seeks by hand, so its frame times say nothing about playback: the tier must not drop under a loaded machine or a test run.
-      if (!debug) quality.frame(deltaMs);
+      // ?full pins the tier too, so a slow machine still shows the whole debris cloud when it is asked for.
+      if (!debug && !pinned) quality.frame(deltaMs);
       if (!debug && watchdog.tick(deltaMs)) return end("watchdog");
       if (gated) return;
       waited += deltaMs;

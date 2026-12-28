@@ -93,6 +93,7 @@ export function createQuality(initial: Tier = "full", settleMs: number = TUNING.
   let floor: Tier = "full";
   let dropped: Tier = "full";
   let last: Tier = initial;
+  let max = false;
   const listeners = new Set<Listener>();
   const monitor = createFrameMonitor();
   const current = () => worstTier(worstTier(env, floor), dropped);
@@ -104,8 +105,11 @@ export function createQuality(initial: Tier = "full", settleMs: number = TUNING.
   };
   return {
     tier: current,
-    reset(next: Tier) {
+    max: () => max,
+    // max: ?intro=on&full. The piece counts then ignore the window size, so a normal browser window gets the same cloud as F11.
+    reset(next: Tier, maxMode = false) {
       env = next;
+      max = maxMode;
       dropped = "full";
       settle = 0;
       monitor.reset();
