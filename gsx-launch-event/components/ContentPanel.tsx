@@ -117,7 +117,7 @@ export function ContentPanel({ item, index, count, prefersReducedMotion }: Conte
           event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
           event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
         }}
-        className="holo-panel dim-scroll h-full w-full bg-black/50 p-6 backdrop-blur-xl sm:p-10"
+        className="holo-panel dim-scroll h-full w-full bg-black/25 p-6 sm:p-10"
         // Full-screen layer; the text starts right of the wheel's full-size reach so nothing hides under it.
         style={{ paddingLeft: "calc(var(--wheel-d) * 0.38 + 48px)" }}
       >

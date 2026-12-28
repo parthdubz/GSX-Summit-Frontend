@@ -38,3 +38,7 @@ The wheel, hash links, 1–9 shortcuts and the Ctrl+K palette pick the new secti
 ## Analytics
 
 `lib/analytics.ts` defines typed events and no vendor. Call `setAnalyticsHandler` once at startup to forward them.
+
+## Background
+
+The page background is one compressed painting (India Gate at night) plus a few small SVG layers that move (stars, gate glow, lamp, window lights, horizon mist, ground shimmer), in `components/CityBackground.tsx`. The image files in `public/bg/` (about 40 KB in all) are built from `assets-src/gate.jpg` with `node scripts/build-bg.mjs`; `assets-src/city-night.jpg` is the earlier city scene, kept as a source only. Its strength is one CSS variable, `--bg-opacity` (default 0.7), in `app/globals.css`. Only opacity and transform are animated; the lite and minimal performance tiers, reduced motion and touch screens turn the movement off.

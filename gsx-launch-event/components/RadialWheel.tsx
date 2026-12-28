@@ -8,9 +8,7 @@ import { TickRing } from "./wheel/TickRing";
 import { WheelMech } from "@/components/wheel/WheelMech";
 import { WheelDecor } from "./wheel/WheelDecor";
 import { WheelItem } from "./wheel/WheelItem";
-import dynamic from "next/dynamic";
-
-const QuickMenu = dynamic(() => import("./wheel/QuickMenu").then((module) => module.QuickMenu), { ssr: false });
+import { QuickMenu } from "./wheel/QuickMenu";
 
 const NEAR_MARGIN_PX = 80;
 const MAGNET_RANGE_PX = 60;
@@ -98,6 +96,9 @@ export function RadialWheel({
       if (compact || prefersReducedMotion) return;
       const px = Math.max(-1, Math.min(1, dx / (radius * 2))).toFixed(2);
       const py = Math.max(-1, Math.min(1, dy / (radius * 2))).toFixed(2);
+      // The page background reads the same two numbers for its small parallax shift.
+      document.documentElement.style.setProperty("--bg-px", px);
+      document.documentElement.style.setProperty("--bg-py", py);
       for (const layer of [frame, backFrameRef.current]) {
         layer?.style.setProperty("--px", px);
         layer?.style.setProperty("--py", py);

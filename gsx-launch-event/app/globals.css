@@ -31,6 +31,34 @@ body {
   to { background-position: 220px 440px; }
 }
 
+/* City background (components/CityBackground.tsx). Only opacity and transform move. --bg-opacity is the one knob for how strong the painting is. */
+.city-sky { background: linear-gradient(to bottom, #04021a, #0b0847 62%); }
+.city-box { width: max(100%, 189vh); aspect-ratio: 834 / 309; }
+.city-img { opacity: var(--bg-opacity, 0.7); mask-image: linear-gradient(to bottom, transparent, #000 14%); }
+.city-wash {
+  background:
+    radial-gradient(ellipse at 45% 50%, transparent 35%, rgb(5 3 12 / 0.55) 100%),
+    linear-gradient(90deg, rgb(5 3 12 / 0.4), transparent 55%);
+}
+.city-shift { transition: transform 0.25s ease-out; }
+.city-shift-a { transform: translate(calc(var(--bg-px, 0) * -8px), calc(var(--bg-py, 0) * -5px)) scale(1.03); transform-origin: 100% 100%; }
+.city-shift-b { transform: translate(calc(var(--bg-px, 0) * -14px), calc(var(--bg-py, 0) * -8px)) scale(1.04); }
+@media (hover: none) { .city-shift { transform: none; transition: none; } }
+[data-perf] .city-shift { transform: none; transition: none; }
+.city-gate, .city-lamp { transform-box: fill-box; transform-origin: center; }
+.city-twinkle { opacity: 0.6; animation: city-twinkle 4s ease-in-out infinite; }
+.city-window { opacity: 0.5; animation: city-window 12s ease-in-out infinite; }
+.city-gate { opacity: 0.8; animation: city-gate 7s ease-in-out infinite; }
+.city-lamp { opacity: 0.85; animation: city-lamp 5s ease-in-out infinite; }
+.city-streak { opacity: 0.35; animation: city-streak 6s ease-in-out infinite; }
+.city-mist-a { animation: city-mist 120s linear infinite; }
+@keyframes city-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes city-window { 0%, 100% { opacity: 0.5; } 40% { opacity: 0.9; } 70% { opacity: 0.2; } }
+@keyframes city-gate { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes city-lamp { 0%, 100% { opacity: 0.85; } 45% { opacity: 1; } 50% { opacity: 0.7; } 55% { opacity: 1; } }
+@keyframes city-streak { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.6; } }
+@keyframes city-mist { to { transform: translateX(-834px); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

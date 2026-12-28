@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Volume2, VolumeX, Waves } from "lucide-react";
-import { CosmicBackground } from "@/components/CosmicBackground";
+import { CityBackground } from "@/components/CityBackground";
 import { RadialWheel } from "@/components/RadialWheel";
 import { Beam } from "@/components/Beam";
 import dynamic from "next/dynamic";
@@ -15,7 +15,7 @@ import { quality } from "@/lib/intro/quality";
 import { accentStyle } from "@/lib/accents";
 import { getShockwave, setShockwave, subscribePreference } from "@/lib/perfMode";
 import { NAV_ITEMS } from "@/lib/navConfig";
-import { playTick } from "@/lib/soundLazy";
+import { playTick } from "@/lib/sound";
 import { SoundButton } from "@/components/intro/SoundButton";
 import { getSoundOn, setSoundOn, subscribeSound } from "@/lib/intro/audio/store";
 
@@ -85,7 +85,7 @@ export default function Home() {
       className="accent-shift relative min-h-screen overflow-hidden"
       style={accent}
     >
-      <CosmicBackground />
+      <CityBackground />
       {intro.phase === "intro" && intro.Stage && <intro.Stage mode={intro.mode} lite={tier !== "full"} progress={intro.progress} onSkip={intro.skip} />}
       {intro.phase === "intro" && <SoundButton />}
       {ready && SHOW_BEAM && <Beam compact={compact} commitKey={activeIndex} />}
