@@ -1,4 +1,5 @@
 import { clamp01 } from "./math";
+import { isDebugSearch } from "./debugFlag";
 import { RIM_UNITS, STARS, starAppearAt, starShown, starZoom } from "./charge";
 import { absorptionEvents, newPose, shardAt, type Debris, type Shards } from "./debris";
 import type { Rgb } from "./heat";
@@ -263,7 +264,7 @@ export function createDebrisLight(front: HTMLCanvasElement, back: HTMLCanvasElem
   let idle = false;
   let landingsFor: Shards | null = null;
   let landings: Array<{ t: number; w: number }> = [];
-  const debugOn = typeof window !== "undefined" && /[?&]intro=debug/.test(window.location.search);
+  const debugOn = typeof window !== "undefined" && isDebugSearch(window.location.search);
   // ?intro=debug only: pin the tier the layers use, and read the time the last draw took.
   const debug: { force: Tier | null; ms: number; max: number; frames: number } = { force: null, ms: 0, max: 0, frames: 0 };
   const layers = Object.fromEntries(Object.keys(lightFlags("full")).map((k) => [k, true])) as Record<keyof LightFlags, boolean>;

@@ -1,4 +1,5 @@
 import { clamp01, edgePx } from "./math";
+import { isDebugSearch } from "./debugFlag";
 import { arcBrightness, arcStep } from "./arcs";
 import { chainNudge } from "./chainNudge";
 import { assignMotion, blurStretch, smearGain, bumpKick, detectBumps, drift, finalDim, FLAG, flyProgress, freezeEnd, grazeScale, M, MO, orbitAngle, orbitRadius, reverseQ, rotation, swayShift, tilt, whooshAt, whooshGeo, WHOOSH_COUNT, type Bump, type Whoosh } from "./debrisMotion";
@@ -702,7 +703,7 @@ export function createDebris(back: HTMLCanvasElement, front: HTMLCanvasElement) 
     }
     return out;
   };
-  if (typeof window !== "undefined" && /[?&]intro=debug|[?&]full\b/.test(window.location.search)) (window as unknown as { __introRender?: unknown }).__introRender = { hashes: spriteHashes, count: () => shards.n, sprites: () => bank?.size() ?? 0, props: () => props.n, propSprites: () => propBank?.size() ?? 0, tier: () => tier, setTier: (next: Tier) => applyTier(next) };
+  if (typeof window !== "undefined" && (isDebugSearch(window.location.search) || /[?&]full\b/.test(window.location.search))) (window as unknown as { __introRender?: unknown }).__introRender = { hashes: spriteHashes, count: () => shards.n, sprites: () => bank?.size() ?? 0, props: () => props.n, propSprites: () => propBank?.size() ?? 0, tier: () => tier, setTier: (next: Tier) => applyTier(next) };
 
   // Which shard's outline an ember borrows: the same kind, spread over the set.
   const emberGeo = (e: number, kind: number) => {
@@ -1365,7 +1366,7 @@ export function createDebris(back: HTMLCanvasElement, front: HTMLCanvasElement) 
   }
 
   // Debug only (?intro=debug): the live motion state, for the e2e checks that must not depend on pixels.
-  if (typeof window !== "undefined" && /[?&]intro=debug/.test(window.location.search)) {
+  if (typeof window !== "undefined" && isDebugSearch(window.location.search)) {
     (window as unknown as { __introMotion?: unknown }).__introMotion = {
       time: () => fxt,
       count: () => shards.n,

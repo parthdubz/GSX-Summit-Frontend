@@ -9,5 +9,5 @@ export default defineConfig({
   use: { baseURL: external ?? "http://localhost:3100", channel: "msedge" },
   webServer: external
     ? undefined
-    : { command: "npm run build && npx next start -p 3100", url: "http://localhost:3100", reuseExistingServer: true, timeout: 240_000 },
+    : { command: "npm run build && npx next start -p 3100", env: { NEXT_PUBLIC_INTRO_DEBUG: "1" }, url: "http://localhost:3100", reuseExistingServer: true, timeout: 240_000 },
 });

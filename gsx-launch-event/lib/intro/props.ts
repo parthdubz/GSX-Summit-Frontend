@@ -1,4 +1,5 @@
 import { clamp01, edgePx } from "./math";
+import { isDebugSearch } from "./debugFlag";
 import type { Shards } from "./debris";
 import { M, MO, ramp, smooth, spinClock, tilt, wrapPi } from "./debrisMotion";
 import { alignTo, beatEnv, bounceArc, deform, flipTurn, grazeEnv, landSquash, newContacts, overshoot, pullStretch, rollTurn, spinKeep, unscrew, type PropContacts } from "./propMotion";
@@ -128,7 +129,7 @@ export function propCount(tier: Tier, shardCount: number): number {
 export function parsePropFlags(search: string): ReadonlySet<PropFamily> {
   const params = new URLSearchParams(search);
   const out = new Set<PropFamily>();
-  if (params.get("intro") !== "debug") return out;
+  if (!isDebugSearch(search)) return out;
   for (const part of (params.get("props") ?? "").split(",")) {
     const name = part.trim().replace(/^-/, "") as PropFamily;
     if (part.trim().startsWith("-") && (PROP_FAMILIES as readonly string[]).includes(name)) out.add(name);

@@ -1,3 +1,4 @@
+import { DEBUG_ALLOWED } from "./debugFlag";
 export const INTRO_STORAGE_KEY = "gsx:intro:v1";
 
 export type IntroMode = "full" | "short" | "fade" | "skip";
@@ -49,7 +50,7 @@ export function readIntroEnv(): IntroEnv {
   const flag = new URLSearchParams(window.location.search).get("intro");
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   return {
-    enabled: flag === "on" || flag === "debug",
+    enabled: flag === "on" || (flag === "debug" && DEBUG_ALLOWED),
     force: new URLSearchParams(window.location.search).has("full"),
     hash: window.location.hash,
     seen: hasSeenIntro(),

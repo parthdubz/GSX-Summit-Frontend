@@ -135,7 +135,7 @@ export function createIntroRuntime(options: RuntimeOptions) {
       // A seek that lands before the first frame counts as the seed: otherwise the first frame's own seed to 0.0001 would undo it.
       const api = { seek: (t: number) => void ((seeded = true), timeline.seek((t + lead) * speed, false)), time: () => timeline.time() / speed - lead };
       // Item 942: the prop catalogue, its own lazy chunk and only on a debug page that asks for it.
-      if (new URLSearchParams(window.location.search).has("catalogue")) {
+      if (debug && new URLSearchParams(window.location.search).has("catalogue")) {
         let gone = false;
         let unmount = () => {};
         void import("./debugCatalogue").then((m) => {

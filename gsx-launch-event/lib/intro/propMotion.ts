@@ -1,4 +1,3 @@
-import { clamp01 } from "./math";
 import { beatTimes } from "./charge";
 import { ramp, smooth, wrapPi } from "./debrisMotion";
 

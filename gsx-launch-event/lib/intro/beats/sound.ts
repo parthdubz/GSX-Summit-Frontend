@@ -1,4 +1,5 @@
 import gsap from "gsap";
+import { isDebugSearch } from "../debugFlag";
 import { beginSession, bed, cue, endSession, idleMs, isLive, sync, touch } from "../audio/controller";
 import { tierCue } from "../audio/debrisSound";
 import { bedAt, CUES, cursorAt, dueCues, gateBed, isJump, panFor, type Cue } from "../audio/schedule";
@@ -20,7 +21,7 @@ export function addSoundBeats(tl: gsap.core.Timeline, rate = 1, fade = false) {
   const cues = fade ? FADE_CUES : CUES;
   const k = rate < 1 ? 1 : 1 / rate;
   const clock = { t: 0 };
-  const debug = new URLSearchParams(window.location.search).get("intro") === "debug";
+  const debug = isDebugSearch(window.location.search);
   let cursor = 0;
   let previous = 0;
   let wasLive = false;

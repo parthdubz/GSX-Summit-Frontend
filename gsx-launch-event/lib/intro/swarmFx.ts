@@ -1,4 +1,5 @@
 import { CORE_R, debrisCount, makeShards, newPose, shardAt, type Geometry, type Shards } from "./debris";
+import { isDebugSearch } from "./debugFlag";
 import { heatColor, heatRgb, type Rgb } from "./heat";
 import { EV_LAND, OIL, RUST, PAINT, SPARK_HEAD, sparkDrag, sparkDistDrag, sparkStep, sparkTail, emptyEvents, type PropEvents } from "./propFx";
 import { fxTime, ramp } from "./pulse";
@@ -102,7 +103,7 @@ export function createSwarm(back: HTMLCanvasElement, front: HTMLCanvasElement) {
   front.after(cf);
   const bctx = cb.getContext("2d");
   const fctx = cf.getContext("2d");
-  const adaptive = !/intro=debug/.test(window.location.search);
+  const adaptive = !isDebugSearch(window.location.search);
   const geo: Geometry = { cx: 0, cy: 0, w: 0, h: 0, unit: 1 };
   let unitRef = 0;
   let tier: Tier = "full";

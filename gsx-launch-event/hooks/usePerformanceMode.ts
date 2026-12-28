@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { isDebugSearch } from "@/lib/intro/debugFlag";
 import { getPreference, subscribePreference } from "@/lib/perfMode";
 
 export type PerfTier = "full" | "lite" | "minimal";
@@ -53,7 +54,7 @@ export function usePerformanceMode(): PerfTier {
     setAuto(tier);
     // The debug scrubber holds still or jumps about by hand, so its frame times say nothing about the machine: keep the starting tier.
     const params = new URLSearchParams(window.location.search);
-    if (params.get("intro") === "debug" || params.has("full")) return;
+    if (isDebugSearch(window.location.search) || params.has("full")) return;
 
     void (async () => {
       await wait(SAMPLE_DELAY_MS);

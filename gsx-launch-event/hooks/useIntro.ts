@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState, type ComponentType } from "react";
+import { isDebugSearch } from "@/lib/intro/debugFlag";
 import { flushSync } from "react-dom";
 import { track } from "@/lib/analytics";
 import type { IntroStageProps } from "@/components/intro/IntroStage";
@@ -33,7 +34,7 @@ export function useIntro() {
       return;
     }
 
-    const debug = new URLSearchParams(window.location.search).get("intro") === "debug";
+    const debug = isDebugSearch(window.location.search);
     let cancelled = false;
     let done = false;
     let stopPaint = () => {};

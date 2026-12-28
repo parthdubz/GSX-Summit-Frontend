@@ -61,7 +61,8 @@ export function dprFor(width: number, height: number, deviceDpr: number, tier: T
   const mobile = width < TUNING.mobileMaxWidth;
   const cap = Math.min(tierValue("dprCap", tier), mobile ? TUNING.dprCapMobile : TUNING.dprCapDesktop);
   const byPixels = Math.sqrt(TUNING.maxCanvasPixels / Math.max(1, width * height));
-  return Math.max(1, Math.min(deviceDpr || 1, cap, byPixels));
+  // Below 1 on a huge viewport (zoomed far out): the canvas gets fewer pixels than CSS pixels and is stretched, so its memory stays bounded.
+  return Math.max(0.25, Math.min(deviceDpr || 1, cap, byPixels));
 }
 
 // Counts consecutive slow frames; one stall (hidden tab, long GC) resets the count instead of counting as a slow frame.
